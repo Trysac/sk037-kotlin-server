@@ -1,0 +1,7 @@
+SampleViolations.kt:15: SK037-R01
+SampleViolations.kt:19: SK037-R02
+SampleViolations.kt:21: SK037-R04
+SampleViolations.kt:22: SK037-R07
+SampleViolations.kt:25: SK037-R03
+SampleViolations.kt:30: SK037-R05
+SampleViolations.kt:35: SK037-R06

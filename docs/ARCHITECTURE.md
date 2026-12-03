@@ -1,30 +1,11 @@
 # Architecture
 
-## Purpose
+`kotlin-server` (`io.github.trysac.kotlin_server`) is a deterministic, zero-network static analyzer for server-side Kotlin coroutines targeting Ktor and Spring backends.
 
-`io.github.trysac:kotlin-server` is a small, dependency-free Kotlin library: Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines
+## Components
 
-## Shape
-
-```text
-caller code --> package io.github.trysac.kotlin_server (src/main/kotlin)
-                    |
-                    +-- objects and top-level functions that are pure; no I/O, no global mutable state
-                    +-- internal or private helpers (optional)
-```
-
-- **Public API**: every public declaration of the package. `internal` and `private` declarations
-  may change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`. The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- `Models.kt`: Immutable domain models (`Severity`, `Framework`, `OutputFormat`, `RuleMetadata`, `Finding`, `ScanReport`).
+- `RulesCatalog.kt`: Single source of truth for rules `SK037-R01` through `SK037-R07`.
+- `KotlinCoroutineAnalyzer.kt`: Comment/string stripper, brace-balanced function/block span extractor, and rule evaluators with bounded input limits (`MAX_FILE_BYTES`, `MAX_FILES_SCANNED`, `MAX_BRACE_DEPTH`).
+- `ReportFormatter.kt`: Deterministic JSON and Markdown serializer.
+- `KotlinServerCli.kt`: Pure argument parser and command runner returning `CliResult` with exit codes `0`, `1`, or `2`.

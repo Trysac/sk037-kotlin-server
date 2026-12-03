@@ -1,4 +1,8 @@
 package io.github.trysac.kotlin_server
 
-/** The input is empty or holds only whitespace; the message is `input is blank`. */
-public class BlankInputException : IllegalArgumentException("input is blank")
+/**
+ * Thrown when a required text input is empty or contains only whitespace.
+ */
+public class BlankInputException(
+    message: String = "input is blank",
+) : KotlinServerException("ERR_BLANK_INPUT", message)

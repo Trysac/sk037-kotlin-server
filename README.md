@@ -1,48 +1,44 @@
 # kotlin-server
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk037-kotlin-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk037-kotlin-server/actions/workflows/ci.yml)
-
-Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines.
 
 ## Install
 
-Maven coordinates `io.github.trysac:kotlin-server`. Until it is published to Maven Central, build
-it from a release tag through JitPack (`https://jitpack.io`), then
-declare in `build.gradle.kts`:
+Add the library or run via the Gradle wrapper in a JDK 21 environment:
 
-```kotlin
-dependencies {
-    implementation("io.github.trysac:kotlin-server:0.1.0")
-}
+```bash
+java scripts/Gradle.java test
 ```
 
-Requires Java 21 or newer. No dependencies outside the Kotlin standard library.
+Or run the zero-build POSIX awk scanner directly from `skill/kotlin-server/scripts/scan.awk`.
 
 ## Usage
 
+Run the CLI analyzer against a Kotlin file or source directory:
+
 ```kotlin
-import io.github.trysac.kotlin_server.Text
-
-// normalize trims surrounding whitespace and lower-cases the text.
-val name = Text.normalize("  Hello World ") // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   ") // throws BlankInputException ("input is blank")
+val result = KotlinServerCli.run(arrayOf("check", "src/main/kotlin", "--format", "md", "--framework", "auto"))
+println(result.stdout)
 ```
 
-## Documentation
+Example output when findings are detected (`--format md`):
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```markdown
+# kotlin-server Report
 
-## License
+- **Framework mode**: `auto`
+- **Detected framework**: `ktor`
+- **Total findings**: 1
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+| Rule | Location | Severity | Message | Suggested Fix |
+|---|---|---|---|---|
+| `SK037-R01` | `OrderService.kt:8` | `error` | GlobalScope.launch/async breaks structured concurrency and leaks coroutines across requests. | Inject an application-bound or request-bound CoroutineScope instead of GlobalScope. |
+```
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Clean scan: no findings reported. |
+| `1` | One or more coroutine findings reported. |
+| `2` | Usage error (invalid command, flag, or missing path). |

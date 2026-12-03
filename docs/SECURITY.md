@@ -1,26 +1,13 @@
-# Security notes
+# Security and Threat Model
 
-## Threat model
+## Threat Model
 
-`io.github.trysac:kotlin-server` is a pure library without I/O. The main risks are:
+`kotlin-server` analyzes untrusted Kotlin source files statically.
 
-- **Supply chain**: a compromised dependency, Gradle plugin or CI action. Mitigation: standard
-  library only, every plugin and dependency pinned to an exact version in `build.gradle.kts`,
-  every resolved configuration locked in `gradle.lockfile`, the Gradle distribution pinned by its
-  SHA-256, OSV-Scanner over the locked library dependencies and over the whole lockfile in the
-  gates, Dependabot weekly updates, actions pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: command injection, unsafe deserialization, disabled TLS verification.
-  Mitigation: detekt and the Kotlin compiler with warnings as errors, and the factory's Semgrep
-  rules (`.semgrep/factory-rules.yml`, `nosemgrep` ignored); fix the code instead of silencing it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and throw
-  explicit, documented exceptions; never deserialize untrusted bytes with `ObjectInputStream`;
-  never start a shell with untrusted data.
-
-## Publishing
-
-Releases are git tags; publishing to Maven Central needs a namespace account and a signing key,
-which are never stored in the repository.
-
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+1. **No Code Execution**: Analyzed `.kt` files are never compiled or executed.
+2. **No Network or Environment Access**: Neither the Kotlin library nor the POSIX skill scripts perform network calls or read environment variables.
+3. **Resource Limits**:
+   - Maximum single file size: 1 MiB (`MAX_FILE_BYTES = 1_048_576`).
+   - Maximum files per scan: 5,000 (`MAX_FILES_SCANNED = 5_000`).
+   - Maximum brace nesting depth: 256 (`MAX_BRACE_DEPTH = 256`).
+   - Error messages are sanitized and capped at 200 characters.
