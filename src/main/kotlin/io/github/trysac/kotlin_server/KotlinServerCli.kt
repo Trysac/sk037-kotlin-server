@@ -77,6 +77,7 @@ public object KotlinServerCli {
                     format = OutputFormat.fromCli(next)
                     i += 2
                 }
+
                 token == "--framework" -> {
                     val next =
                         args.getOrNull(i + 1)
@@ -84,12 +85,15 @@ public object KotlinServerCli {
                     framework = Framework.fromCli(next)
                     i += 2
                 }
+
                 token.startsWith("-") -> {
                     throw UsageException("Unknown option: '$token'")
                 }
+
                 targetPath != null -> {
                     throw UsageException("Multiple paths provided: '$targetPath' and '$token'")
                 }
+
                 else -> {
                     targetPath = token
                     i++
