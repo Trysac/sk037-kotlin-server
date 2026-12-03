@@ -27,7 +27,9 @@ public object KotlinCoroutineAnalyzer {
             """(@(GetMapping|PostMapping|PutMapping|DeleteMapping|PatchMapping|RequestMapping|MessageMapping)\b|\b(get|post|put|delete|patch|head|options|webSocket)\s*\(\s*"[^"]*"\s*\)\s*\{)""",
         )
     private val CATCH_BROAD_REGEX =
-        Regex("""\bcatch\s*\(\s*([A-Za-z0-9_]+)\s*:\s*(Exception|Throwable|java\.lang\.Exception|java\.lang\.Throwable)\s*\)""")
+        Regex(
+            """\bcatch\s*\(\s*([A-Za-z0-9_]+)\s*:\s*(Exception|Throwable|java\.lang\.Exception|java\.lang\.Throwable)\s*\)""",
+        )
     private val RETHROW_CANCELLATION_REGEX =
         Regex("""(CancellationException|ensureActive\s*\()""")
     private val BLOCKING_CALL_REGEX =
@@ -319,7 +321,9 @@ public object KotlinCoroutineAnalyzer {
         targetIndex: Int,
     ): Boolean {
         val builderRegex =
-            Regex("""\b(launch|async|withContext|coroutineScope|supervisorScope|flow|channelFlow|callbackFlow)\s*(\([^)]*\)\s*)?\{""")
+            Regex(
+                """\b(launch|async|withContext|coroutineScope|supervisorScope|flow|channelFlow|callbackFlow)\s*(\([^)]*\)\s*)?\{""",
+            )
         for (i in 0..targetIndex) {
             if (builderRegex.containsMatchIn(cleanLines[i])) {
                 val end = findBlockEndLineIndex(cleanLines, i)
@@ -473,7 +477,11 @@ public object KotlinCoroutineAnalyzer {
         if (requested == Framework.KTOR) return "ktor"
         if (requested == Framework.SPRING) return "spring"
         val hasKtor = sources.any { it.contains("io.ktor.") || it.contains("routing {") }
-        val hasSpring = sources.any { it.contains("org.springframework.") || it.contains("@RestController") || it.contains("@GetMapping") }
+        val hasSpring =
+            sources.any {
+                it.contains("org.springframework.") || it.contains("@RestController") ||
+                    it.contains("@GetMapping")
+            }
         return when {
             hasKtor && !hasSpring -> "ktor"
             hasSpring && !hasKtor -> "spring"
@@ -503,7 +511,11 @@ public object KotlinCoroutineAnalyzer {
         if (root.isFile) {
             target.name.replace('\\', '/')
         } else {
-            root.toPath().relativize(target.toPath()).toString().replace('\\', '/')
+            root
+                .toPath()
+                .relativize(target.toPath())
+                .toString()
+                .replace('\\', '/')
         }
 
     private fun normalizePath(path: Path): String = path.toString().replace('\\', '/')

@@ -74,6 +74,7 @@ public object KotlinServerCli {
                     format = OutputFormat.fromCli(args[i + 1])
                     i += 2
                 }
+
                 "--framework" -> {
                     if (i + 1 >= args.size) {
                         throw UsageException("Missing value for --framework (expected ktor|spring|auto)")
@@ -81,9 +82,11 @@ public object KotlinServerCli {
                     framework = Framework.fromCli(args[i + 1])
                     i += 2
                 }
+
                 "--help", "-h" -> {
                     return CliResult(exitCode = EXIT_OK, stdout = USAGE_TEXT, stderr = "")
                 }
+
                 else -> {
                     if (token.startsWith("-")) {
                         throw UsageException("Unknown option: '$token'")

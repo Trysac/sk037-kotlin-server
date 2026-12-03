@@ -73,11 +73,20 @@ public object ReportFormatter {
         sb.append("| Rule | Location | Severity | Message | Suggested Fix |\n")
         sb.append("|---|---|---|---|---|\n")
         for (f in sorted) {
-            sb.append("| `").append(f.ruleId).append("` | `")
-                .append(f.file).append(':').append(f.line)
-                .append("` | `").append(f.severity.label).append("` | ")
-                .append(escapeMd(f.message)).append(" | ")
-                .append(escapeMd(f.suggestedFix)).append(" |\n")
+            sb
+                .append("| `")
+                .append(f.ruleId)
+                .append("` | `")
+                .append(f.file)
+                .append(':')
+                .append(f.line)
+                .append("` | `")
+                .append(f.severity.label)
+                .append("` | ")
+                .append(escapeMd(f.message))
+                .append(" | ")
+                .append(escapeMd(f.suggestedFix))
+                .append(" |\n")
         }
         return sb.toString()
     }
