@@ -24,32 +24,37 @@ public object RulesCatalog {
             id = "SK037-R02",
             title = "runBlocking in handler or suspend function",
             severity = Severity.ERROR,
-            message = "runBlocking inside a suspend function or HTTP handler parks the carrier thread and risks starvation.",
+            message =
+                "runBlocking inside a suspend function or HTTP handler parks the carrier thread and risks starvation.",
             suggestedFix = "Make the surrounding pipeline suspend end-to-end or switch context with withContext.",
         )
 
     /**
-     * SK037-R03: Disallow broad `catch (e: Exception)` or `Throwable` in `suspend` without rethrowing `CancellationException`.
+     * SK037-R03: Broad catch swallows CancellationException.
      */
     public val R03: RuleMetadata =
         RuleMetadata(
             id = "SK037-R03",
             title = "Broad catch swallows CancellationException",
             severity = Severity.ERROR,
-            message = "Catching Exception or Throwable in suspend code without rethrowing CancellationException breaks cancellation.",
-            suggestedFix = "Rethrow CancellationException (or call currentCoroutineContext().ensureActive()) before handling other errors.",
+            message =
+                "Catching Exception or Throwable in suspend code without rethrowing CancellationException breaks cancellation.",
+            suggestedFix =
+                "Rethrow CancellationException (or call currentCoroutineContext().ensureActive()) before handling other errors.",
         )
 
     /**
-     * SK037-R04: Disallow blocking calls (`Thread.sleep`, JDBC, file I/O) on `Dispatchers.Default` or without `withContext(IO)`.
+     * SK037-R04: Blocking call in suspend without IO dispatcher.
      */
     public val R04: RuleMetadata =
         RuleMetadata(
             id = "SK037-R04",
             title = "Blocking call in suspend without IO dispatcher",
             severity = Severity.ERROR,
-            message = "Blocking call (Thread.sleep, JDBC, or blocking file I/O) inside a coroutine without an IO dispatcher context.",
-            suggestedFix = "Replace Thread.sleep with delay(), or wrap blocking JDBC/file I/O in withContext(ioDispatcher).",
+            message =
+                "Blocking call (Thread.sleep, JDBC, or blocking file I/O) inside a coroutine without an IO dispatcher context.",
+            suggestedFix =
+                "Replace Thread.sleep with delay(), or wrap blocking JDBC/file I/O in withContext(ioDispatcher).",
         )
 
     /**
@@ -85,7 +90,8 @@ public object RulesCatalog {
             title = "Hardcoded Dispatchers.IO inside function",
             severity = Severity.WARNING,
             message = "Hardcoded Dispatchers.IO inside a function prevents deterministic testing with TestDispatcher.",
-            suggestedFix = "Inject CoroutineDispatcher via constructor or parameter instead of referencing Dispatchers.IO inside the body.",
+            suggestedFix =
+                "Inject CoroutineDispatcher via constructor or parameter instead of referencing Dispatchers.IO inside the body.",
         )
 
     /**
