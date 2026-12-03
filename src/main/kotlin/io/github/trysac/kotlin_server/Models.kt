@@ -45,7 +45,10 @@ public enum class Framework(
 public enum class OutputFormat(
     public val cliValue: String,
 ) {
+    /** Deterministic JSON format. */
     JSON("json"),
+
+    /** Markdown table format. */
     MD("md"),
     ;
 

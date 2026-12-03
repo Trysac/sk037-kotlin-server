@@ -10,6 +10,7 @@ public open class KotlinServerException(
     message: String,
 ) : IllegalArgumentException(sanitizeMessage(message)) {
     public companion object {
+        private const val TRUNCATE_TAIL_LENGTH: Int = 3
         private const val MAX_MESSAGE_LENGTH: Int = 200
 
         /**
@@ -19,7 +20,7 @@ public open class KotlinServerException(
             if (raw.length <= MAX_MESSAGE_LENGTH) {
                 raw
             } else {
-                raw.substring(0, MAX_MESSAGE_LENGTH - 3) + "..."
+                raw.substring(0, MAX_MESSAGE_LENGTH - TRUNCATE_TAIL_LENGTH) + "..."
             }
     }
 }

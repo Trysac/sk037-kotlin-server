@@ -48,16 +48,18 @@ public object KotlinServerCli {
             )
         }
 
-    private fun executeParsed(args: List<String>): CliResult {
+    private data class CliOptions(
+        val targetPath: String,
+        val format: OutputFormat,
+        val framework: Framework,
+    )
+
+    private fun parseOptions(args: List<String>): CliOptions {
         if (args.isEmpty()) {
             throw UsageException("Missing command. Expected 'check'.")
         }
-        val first = args[0]
-        if (first == "--help" || first == "-h") {
-            return CliResult(exitCode = EXIT_OK, stdout = USAGE_TEXT, stderr = "")
-        }
-        if (first != "check") {
-            throw UsageException("Unknown command: '$first'. Expected 'check'.")
+        if (args[0] != "check") {
+            throw UsageException("Unknown command: '${args[0]}'. Expected 'check'.")
         }
 
         var targetPath: String? = null
@@ -66,43 +68,45 @@ public object KotlinServerCli {
 
         var i = 1
         while (i < args.size) {
-            when (val token = args[i]) {
-                "--format" -> {
-                    if (i + 1 >= args.size) {
-                        throw UsageException("Missing value for --format (expected json|md)")
-                    }
-                    format = OutputFormat.fromCli(args[i + 1])
+            val token = args[i]
+            when {
+                token == "--format" -> {
+                    val next =
+                        args.getOrNull(i + 1)
+                            ?: throw UsageException("Missing value for --format (expected json|md)")
+                    format = OutputFormat.fromCli(next)
                     i += 2
                 }
-
-                "--framework" -> {
-                    if (i + 1 >= args.size) {
-                        throw UsageException("Missing value for --framework (expected ktor|spring|auto)")
-                    }
-                    framework = Framework.fromCli(args[i + 1])
+                token == "--framework" -> {
+                    val next =
+                        args.getOrNull(i + 1)
+                            ?: throw UsageException("Missing value for --framework (expected ktor|spring|auto)")
+                    framework = Framework.fromCli(next)
                     i += 2
                 }
-
-                "--help", "-h" -> {
-                    return CliResult(exitCode = EXIT_OK, stdout = USAGE_TEXT, stderr = "")
+                token.startsWith("-") -> {
+                    throw UsageException("Unknown option: '$token'")
                 }
-
+                targetPath != null -> {
+                    throw UsageException("Multiple paths provided: '$targetPath' and '$token'")
+                }
                 else -> {
-                    if (token.startsWith("-")) {
-                        throw UsageException("Unknown option: '$token'")
-                    }
-                    if (targetPath != null) {
-                        throw UsageException("Multiple paths provided: '$targetPath' and '$token'")
-                    }
                     targetPath = token
                     i++
                 }
             }
         }
+        val resolved = targetPath ?: throw UsageException("Missing <path> argument for 'check'.")
+        return CliOptions(resolved, format, framework)
+    }
 
-        val resolvedTarget = targetPath ?: throw UsageException("Missing <path> argument for 'check'.")
-        val report = KotlinCoroutineAnalyzer.scanPath(Paths.get(resolvedTarget), framework)
-        val formatted = ReportFormatter.format(report, format)
+    private fun executeParsed(args: List<String>): CliResult {
+        if (args.any { it == "--help" || it == "-h" }) {
+            return CliResult(exitCode = EXIT_OK, stdout = USAGE_TEXT, stderr = "")
+        }
+        val options = parseOptions(args)
+        val report = KotlinCoroutineAnalyzer.scanPath(Paths.get(options.targetPath), options.framework)
+        val formatted = ReportFormatter.format(report, options.format)
         val exitCode = if (report.findings.isEmpty()) EXIT_OK else EXIT_FINDINGS
         return CliResult(exitCode = exitCode, stdout = formatted, stderr = "")
     }

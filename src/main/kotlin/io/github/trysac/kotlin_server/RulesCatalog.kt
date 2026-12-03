@@ -38,9 +38,11 @@ public object RulesCatalog {
             title = "Broad catch swallows CancellationException",
             severity = Severity.ERROR,
             message =
-                "Catching Exception or Throwable in suspend code without rethrowing CancellationException breaks cancellation.",
+                "Catching Exception or Throwable in suspend code" +
+                    " without rethrowing CancellationException breaks cancellation.",
             suggestedFix =
-                "Rethrow CancellationException (or call currentCoroutineContext().ensureActive()) before handling other errors.",
+                "Rethrow CancellationException (or call currentCoroutineContext().ensureActive())" +
+                    " before handling other errors.",
         )
 
     /**
@@ -52,7 +54,8 @@ public object RulesCatalog {
             title = "Blocking call in suspend without IO dispatcher",
             severity = Severity.ERROR,
             message =
-                "Blocking call (Thread.sleep, JDBC, or blocking file I/O) inside a coroutine without an IO dispatcher context.",
+                "Blocking call (Thread.sleep, JDBC, or blocking file I/O)" +
+                    " inside a coroutine without an IO dispatcher context.",
             suggestedFix =
                 "Replace Thread.sleep with delay(), or wrap blocking JDBC/file I/O in withContext(ioDispatcher).",
         )
@@ -91,7 +94,8 @@ public object RulesCatalog {
             severity = Severity.WARNING,
             message = "Hardcoded Dispatchers.IO inside a function prevents deterministic testing with TestDispatcher.",
             suggestedFix =
-                "Inject CoroutineDispatcher via constructor or parameter instead of referencing Dispatchers.IO inside the body.",
+                "Inject CoroutineDispatcher via constructor or parameter" +
+                    " instead of referencing Dispatchers.IO inside the body.",
         )
 
     /**
