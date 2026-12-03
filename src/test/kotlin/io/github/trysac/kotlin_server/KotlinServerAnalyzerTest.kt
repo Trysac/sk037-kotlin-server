@@ -24,9 +24,12 @@ class KotlinServerAnalyzerTest {
                 "Exit code `0` without findings, `1` with findings, `2` on a usage error",
                 "Every rule has `1` positive and `1` negative fixture case in unit and end-to-end tests",
                 "Output is byte-identical across `2` runs on the same input; no network and no env reads",
-                "`skill/kotlin-server/SKILL.md` frontmatter uses the ficha description verbatim; its sh/awk scripts run without the CLI",
-                "`pro/kotlin-server/` holds SKILL.md, references, scripts, flows, examples, test-cases and `templates/report.md`; `pro/listing.md` exists",
-                "`README.md` has `## Install`, `## Usage` and `## Exit codes` in at most `70` lines; `docs/usage.md` and `docs/rules.md` exist",
+                "`skill/kotlin-server/SKILL.md` frontmatter uses the ficha description verbatim;" +
+                    " its sh/awk scripts run without the CLI",
+                "`pro/kotlin-server/` holds SKILL.md, references, scripts, flows, examples, test-cases" +
+                    " and `templates/report.md`; `pro/listing.md` exists",
+                "`README.md` has `## Install`, `## Usage` and `## Exit codes` in at most `70` lines;" +
+                    " `docs/usage.md` and `docs/rules.md` exist",
             )
         assertEquals(7, acceptanceCriteria.size)
         assertEquals(7, RulesCatalog.ALL.size)
@@ -191,7 +194,8 @@ class KotlinServerAnalyzerTest {
     fun skillLiteAndDocsConformToSpec() {
         val skillMd = Files.readString(Paths.get("skill/kotlin-server/SKILL.md"))
         val expectedDesc =
-            "Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines."
+            "Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers," +
+                " Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines."
         assertTrue(skillMd.contains("name: kotlin-server"))
         assertTrue(skillMd.contains(expectedDesc))
 
