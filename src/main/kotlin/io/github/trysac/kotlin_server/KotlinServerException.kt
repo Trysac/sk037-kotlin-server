@@ -9,6 +9,7 @@ public open class KotlinServerException(
     public val code: String,
     message: String,
 ) : IllegalArgumentException(sanitizeMessage(message)) {
+    /** Message helpers. */
     public companion object {
         private const val TRUNCATE_TAIL_LENGTH: Int = 3
         private const val MAX_MESSAGE_LENGTH: Int = 200

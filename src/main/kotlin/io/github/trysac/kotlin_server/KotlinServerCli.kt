@@ -54,13 +54,26 @@ public object KotlinServerCli {
         val framework: Framework,
     )
 
-    private fun parseOptions(args: List<String>): CliOptions {
+    private fun usageError(message: String): Nothing = throw UsageException(message)
+
+    private fun requireCheckCommand(args: List<String>) {
         if (args.isEmpty()) {
-            throw UsageException("Missing command. Expected 'check'.")
+            usageError("Missing command. Expected 'check'.")
         }
         if (args[0] != "check") {
-            throw UsageException("Unknown command: '${args[0]}'. Expected 'check'.")
+            usageError("Unknown command: '${args[0]}'. Expected 'check'.")
         }
+    }
+
+    private fun optionValue(
+        args: List<String>,
+        index: Int,
+        option: String,
+        expected: String,
+    ): String = args.getOrNull(index + 1) ?: usageError("Missing value for $option (expected $expected)")
+
+    private fun parseOptions(args: List<String>): CliOptions {
+        requireCheckCommand(args)
 
         var targetPath: String? = null
         var format = OutputFormat.JSON
@@ -71,27 +84,21 @@ public object KotlinServerCli {
             val token = args[i]
             when {
                 token == "--format" -> {
-                    val next =
-                        args.getOrNull(i + 1)
-                            ?: throw UsageException("Missing value for --format (expected json|md)")
-                    format = OutputFormat.fromCli(next)
+                    format = OutputFormat.fromCli(optionValue(args, i, "--format", "json|md"))
                     i += 2
                 }
 
                 token == "--framework" -> {
-                    val next =
-                        args.getOrNull(i + 1)
-                            ?: throw UsageException("Missing value for --framework (expected ktor|spring|auto)")
-                    framework = Framework.fromCli(next)
+                    framework = Framework.fromCli(optionValue(args, i, "--framework", "ktor|spring|auto"))
                     i += 2
                 }
 
                 token.startsWith("-") -> {
-                    throw UsageException("Unknown option: '$token'")
+                    usageError("Unknown option: '$token'")
                 }
 
                 targetPath != null -> {
-                    throw UsageException("Multiple paths provided: '$targetPath' and '$token'")
+                    usageError("Multiple paths provided: '$targetPath' and '$token'")
                 }
 
                 else -> {
@@ -100,7 +107,7 @@ public object KotlinServerCli {
                 }
             }
         }
-        val resolved = targetPath ?: throw UsageException("Missing <path> argument for 'check'.")
+        val resolved = targetPath ?: usageError("Missing <path> argument for 'check'.")
         return CliOptions(resolved, format, framework)
     }
 

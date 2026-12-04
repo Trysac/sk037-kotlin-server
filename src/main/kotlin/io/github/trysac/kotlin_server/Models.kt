@@ -8,7 +8,10 @@ package io.github.trysac.kotlin_server
 public enum class Severity(
     public val label: String,
 ) {
+    /** Blocking issue. */
     ERROR("error"),
+
+    /** Advisory issue. */
     WARNING("warning"),
 }
 
@@ -20,11 +23,17 @@ public enum class Severity(
 public enum class Framework(
     public val cliValue: String,
 ) {
+    /** Ktor routing and handlers. */
     KTOR("ktor"),
+
+    /** Spring annotated handlers. */
     SPRING("spring"),
+
+    /** Detect the framework from the sources. */
     AUTO("auto"),
     ;
 
+    /** Factory helpers. */
     public companion object {
         /**
          * Parses a framework name from CLI input.
@@ -52,6 +61,7 @@ public enum class OutputFormat(
     MD("md"),
     ;
 
+    /** Factory helpers. */
     public companion object {
         /**
          * Parses an output format from CLI input.
