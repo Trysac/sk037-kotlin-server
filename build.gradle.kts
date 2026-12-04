@@ -15,7 +15,8 @@ plugins {
 
 group = "io.github.trysac"
 version = "0.1.0"
-description = "Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines"
+description =
+    "Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines"
 
 // Build output; the gates image moves it out of the mounted repository (FABRICA_BUILD_DIR).
 providers.environmentVariable("FABRICA_BUILD_DIR").orNull?.takeIf { it.isNotEmpty() }?.let {

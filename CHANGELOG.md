@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added `kotlin-server` static analyzer and CLI implementing rules `SK037-R01` through `SK037-R07` with `--format json|md`, `--framework ktor|spring|auto`, Lite skill scripts, and Pro remediation pack.
 - Initial project structure from the factory utility template.
