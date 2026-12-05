@@ -1,6 +1,8 @@
 ---
 name: kotlin-server
 description: "Write and review server-side Kotlin: structured concurrency, cancellation, Flow, dispatchers, Ktor and Spring coroutines. Use when editing suspend functions, scopes or Flow pipelines."
+metadata:
+  version: "1.0.0"
 ---
 
 # kotlin-server (Lite Skill)
@@ -10,6 +12,14 @@ description: "Write and review server-side Kotlin: structured concurrency, cance
 - Reviewing Kotlin backend services (Ktor or Spring) that use `suspend` functions, `CoroutineScope`, or `Flow`.
 - Converting blocking Java/Kotlin service code to structured coroutines.
 - Auditing code where `GlobalScope`, `runBlocking`, `Thread.sleep`, or broad `catch (e: Exception)` clauses appear.
+
+## When NOT to use
+
+- Kotlin Android or Compose UI code: use android-compose-review.
+- Messaging reliability (outbox, idempotent consumers): use outbox-idempotency.
+- Kotlin Result and exception design across a codebase: use error-handling-review.
+- Spring configuration, transactions and JPA: use spring-boot3-review.
+- Java-only modernization: use java21-modernize.
 
 ## Agent Flow
 
